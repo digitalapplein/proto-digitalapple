@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saved banner: card file | ResultsCX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<!-- SAVED BANNER (from the Insights page, 1 December 2026): "Stay informed. Stay ahead." with the 3D file of insight cards.
+     Kept here to reuse on a future page: copy the <style>, the <section class="cfh_wrap"> and its <script>. -->
+<style>
+  .cfh_wrap {
+    --pad: 2.8vw;
+    /* same column as Features: 32px from the edge, centred at 1680px on big screens */
+    --edge: max(32px, calc((100% - 1680px) / 2));
+    --gap: 1.4vw;
+    position: relative;
+    height: 100vh;
+    height: 100svh;
+    min-height: 560px;
+    overflow: hidden;
+    background: linear-gradient(15deg, #000000 12.22%, #041131 76.72%);
+    font-size: 14px;
+    letter-spacing: -0.02em;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  /* ---------- headline ---------- */
+  .cfh_top {
+    position: absolute; z-index: 1;
+    top: 112px; left: 0; right: 0; bottom: auto;
+    width: auto;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-auto-flow: row;
+    column-gap: var(--gap);
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 0 var(--edge);
+  }
+  .cfh_title {
+    grid-column: 1 / span 3;
+    margin: 0;
+    font-family: "Geist Serif", "Source Serif 4", Georgia, serif;
+    font-variation-settings: "opsz" 18; /* wider cut, closer to Geist Serif's set width */
+    font-weight: 400;
+    font-size: min(7.2vw, 11.5vh); /* width-led, but capped by height so wide, short screens keep room for the cards */
+    line-height: .95;
+    letter-spacing: -0.024em;
+    width: 7.002em; /* 604.978px at 1200 */
+  }
+  .cfh_title_line {
+    display: block;
+    width: 7.245em; /* 626.013px at 1200 */
+    font-family: "Inter", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+  .cfh_title_dim {
+    color: inherit; /* same white as the first line */
+    width: 7.429em; /* 505.223px at 1200 */
+    font-size: .787em; /* 68px at 1200 */
+    rotate: 0.216deg;
+  }
+  .cfh_note {
+    grid-column: 4 / span 2;
+    width: 319.619px;
+    height: 50.685px;
+    max-width: none;
+    margin: 0 0 .1em;
+    font-size: 18px; line-height: 1.35; letter-spacing: -0.28px;
+    color: #7c7c78;
+  }
+  .cfh_note_ink { color: #f2f2ef; font-weight: 400; }
+
+  /* ---------- the file ---------- */
+  .cfh_stage {
+    position: absolute; inset: 0; z-index: 2;
+    pointer-events: none;
+    perspective: var(--persp, 20000px);
+  }
+  .cfh_file {
+    position: absolute; inset: 0;
+    transform-style: preserve-3d;
+  }
+  .cfh_card {
+    --cw: 387px;
+    position: absolute; left: 0; top: 0;
+    width: var(--cw);
+    height: calc(var(--cw) * 1.5788);
+    padding: 0; margin: 0; border: 0;
+    border-radius: calc(var(--cw) * .06);
+    overflow: hidden;
+    background: #1c1c1b;
+    color: #f2f2ef;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    pointer-events: auto;
+    backface-visibility: hidden;
+    box-shadow:
+      calc(var(--cw) * -.024) 0 calc(var(--cw) * .05) 0 rgba(0, 0, 0, .36),
+      inset 0 1px 0 0 rgba(255, 255, 255, .14);
+    will-change: transform;
+    -webkit-tap-highlight-color: transparent;
+    outline: none;
+  }
+  .cfh_card::after {
+    content: "";
+    position: absolute; inset: 0; z-index: 1;
+    pointer-events: none;
+    border-radius: inherit;
+    background: linear-gradient(rgba(0,0,0,.62) 0%, rgba(0,0,0,.3) 22%, rgba(0,0,0,0) 46%);
+  }
+  .cfh_card:focus-visible::after {
+    box-shadow: inset 0 0 0 2px rgba(242, 242, 239, .9);
+  }
+  .cfh_card_img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: var(--cfh-pos, 50% 50%);
+    display: block;
+    opacity: 0;
+    transition: opacity .9s ease;
+  }
+  .cfh_card_img.is-loaded { opacity: 1; }
+  .cfh_card_head {
+    position: absolute; z-index: 2;
+    top: calc(var(--cw) * .05);
+    left: calc(var(--cw) * .055);
+    right: calc(var(--cw) * .055);
+    display: flex; justify-content: space-between; align-items: baseline; gap: 1em;
+    font-size: calc(var(--cw) * .042);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  .cfh_card_name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cfh_card_type { opacity: .75; flex: none; }
+  .cfh_card_line {
+    position: absolute; z-index: 2;
+    top: calc(var(--cw) * .1067);
+    left: calc(var(--cw) * .055);
+    right: calc(var(--cw) * .055);
+    font-size: calc(var(--cw) * .034);
+    line-height: 1.3;
+    opacity: calc(var(--cfh-open, 0) * .75);
+  }
+  /* "Read the blog" button: fades in as a card opens; the open card links to the blog page.
+     Uses the shared arrow-fill button style (.nav_cta). */
+  .cfh_card_read {
+    position: absolute; z-index: 3;
+    top: calc(var(--cw) * .175);
+    left: calc(var(--cw) * .055);
+    --fill-scale: 14;
+    opacity: var(--cfh-open, 0);
+    translate: 0 calc((1 - var(--cfh-open, 0)) * 10px);
+    pointer-events: none;
+  }
+  /* outlined like "Explore services", arrow kept: white arrow at rest, the white fill grows on hover */
+  .cfh_card_read {
+    width: 38px; height: 38px; padding: 0; gap: 0;   /* arrow only: a round outlined button */
+    justify-content: center; flex: none; box-sizing: border-box;
+    border: 1px solid rgba(255, 255, 255, .5);
+    background: rgba(4, 17, 49, .28);
+    -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+  }
+  .cfh_card_read .nav_cta_icon { color: #fff; transition: color .4s ease; }
+  .cfh_card_read .nav_cta_label { display: none; } /* wording stays in the card's screen-reader label */
+  .cfh_card_read .nav_cta_icon::before { transform: scale(0); }
+  .cfh_card[aria-expanded="true"]:hover .cfh_card_read .nav_cta_icon { color: #041131; }
+  .cfh_card[aria-expanded="true"] .cfh_card_read { pointer-events: auto; }
+  .cfh_card[aria-expanded="true"]:hover .cfh_card_read { color: #041131; }
+  .cfh_card[aria-expanded="true"]:hover .cfh_card_read .nav_cta_icon::before { transform: scale(var(--fill-scale)); }
+  .cfh_card[aria-expanded="true"]:hover .cfh_card_read .nav_cta_icon svg { transform: translateX(28px); opacity: 0; }
+  .cfh_card[aria-expanded="true"]:hover .cfh_card_read .nav_cta_icon svg + svg { transform: translateX(0); opacity: 1; }
+
+  .cfh_data { display: none; }
+
+  @media (max-width: 767px) {
+    .cfh_wrap { --pad: 20px; --gap: 12px; --edge: var(--pad); }
+    .cfh_top { top: 96px; display: block; padding: 0 var(--pad); }
+    .cfh_title { font-size: 13.4vw; width: auto; }
+    /* the desktop sizes from Ompo are fixed px; keep the phone layout fluid */
+    .cfh_title_line, .cfh_title_dim { width: auto; }
+    .cfh_title_dim { font-size: inherit; rotate: none; }
+    .cfh_note { margin-top: 18px; font-size: 15px; width: auto; height: auto; max-width: 300px; }
+  }
+  body { background: #000; }
+</style>
+</head>
+<body>
+
+<!-- include: header.html -->
+<!-- ============ Site nav ============ -->
+<!-- Dropdown copy and images below are placeholders: swap in the real ResultsCX pages. -->
+<header class="nav">
+  <div class="nav_shell">
+    <nav class="nav_bar" aria-label="Main">
+      <a class="nav_logo" href="home.html" aria-label="ResultsCX home"><img src="assets/resultscx-logo.svg" alt="ResultsCX" width="142" height="35"></a>
+      <div class="nav_links">
+        <button class="nav_link" type="button" data-panel="industry" aria-expanded="false" aria-controls="nav-industry">Industry</button>
+        <button class="nav_link" type="button" data-panel="services" aria-expanded="false" aria-controls="nav-services">Services</button>
+        <a class="nav_link" href="#">RCX Rubraik</a>
+        <a class="nav_link" href="insights.html" data-panel="insights" aria-expanded="false" aria-controls="nav-insights">Insights</a>
+        <a class="nav_link" href="#">Careers</a>
+        <a class="nav_link" href="#">ESG</a>
+        <a class="nav_link" href="#">Why Results</a>
+      </div>
+      <div class="nav_right">
+        <button class="nav_search" type="button" aria-haspopup="dialog" aria-controls="site-search" title="Ask AI (Ctrl or Cmd + K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M16.4 10.6A6.2 6.2 0 1 1 10.2 4.4"/><path d="m14.8 15.2 5.2 5.2"/><path d="M17.6 1.8c.3 1.9 1.2 2.8 3.1 3.1-1.9.3-2.8 1.2-3.1 3.1-.3-1.9-1.2-2.8-3.1-3.1 1.9-.3 2.8-1.2 3.1-3.1z" fill="currentColor" stroke="none"/></svg><span class="nav_search_label">AI Mode</span></button>
+        <div class="nav_region">
+          <button class="nav_lang" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="nav-region-menu" aria-label="Region: United States"><span class="nav_lang_cur">US</span><svg class="nav_lang_chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <ul class="nav_region_menu" id="nav-region-menu" role="menu" hidden>
+            <li><button type="button" role="menuitemradio" aria-checked="true" data-region="US" aria-label="United States">US</button></li>
+            <li><button type="button" role="menuitemradio" aria-checked="false" data-region="UK" aria-label="United Kingdom">UK</button></li>
+          </ul>
+        </div>
+        <a class="nav_cta" href="#"><span class="nav_cta_label">Talk to us</span><span class="nav_cta_icon" aria-hidden="true"><span class="nav_cta_arrows"><svg viewBox="0 0 24 24"><use href="#jg-arrow"/></svg><svg viewBox="0 0 24 24"><use href="#jg-arrow"/></svg></span></span></a>
+      </div>
+      <button class="nav_search nav_search_m" type="button" aria-label="Search with AI" aria-haspopup="dialog" aria-controls="site-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M16.4 10.6A6.2 6.2 0 1 1 10.2 4.4"/><path d="m14.8 15.2 5.2 5.2"/><path d="M17.6 1.8c.3 1.9 1.2 2.8 3.1 3.1-1.9.3-2.8 1.2-3.1 3.1-.3-1.9-1.2-2.8-3.1-3.1 1.9-.3 2.8-1.2 3.1-3.1z" fill="currentColor" stroke="none"/></svg></button>
+      <button class="nav_burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-sheet">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 9h16M4 15h16"/></svg>
+      </button>
+    </nav>
+
+    <div class="nav_drop">
+      <div class="nav_panel" id="nav-industry" data-panel="industry">
+        <div class="nav_intro">
+          <h2>Built for your industry.</h2>
+          <p>Customer experience programs shaped around the rules, customers and busy seasons of each sector.</p>
+          <a class="nav_more" href="#">All industries</a>
+        </div>
+        <div class="nav_col">
+          <h3>Regulated</h3>
+          <ul><li><a href="#">Healthcare</a></li><li><a href="#">Financial services</a></li><li><a href="#">Insurance</a></li><li><a href="#">Utilities</a></li></ul>
+        </div>
+        <div class="nav_col">
+          <h3>Consumer</h3>
+          <ul><li><a href="#">Retail &amp; e-commerce</a></li><li><a href="#">Telecom &amp; media</a></li><li><a href="#">Travel &amp; hospitality</a></li><li><a href="#">Technology</a></li></ul>
+        </div>
+        <a class="nav_feature" href="#">
+          <div class="nav_feature_img"><img src="https://images.unsplash.com/photo-1758691462413-b07dee2933fe?auto=format&fit=crop&w=640&h=400&q=80" alt="" loading="lazy"></div>
+          <small>Featured</small>
+          <span>Healthcare customer experience</span>
+        </a>
+      </div>
+
+      <div class="nav_panel" id="nav-services" data-panel="services">
+        <div class="nav_intro">
+          <h2>What we run for you.</h2>
+          <p>End-to-end customer experience, from the first contact to keeping customers for years.</p>
+          <a class="nav_more" href="#">All services</a>
+        </div>
+        <div class="nav_col">
+          <h3>Customer care</h3>
+          <ul><li><a href="#">Inbound support</a></li><li><a href="#">Chat &amp; messaging</a></li><li><a href="#">Back office</a></li></ul>
+        </div>
+        <div class="nav_col">
+          <h3>Growth</h3>
+          <ul><li><a href="#">Sales &amp; retention</a></li><li><a href="#">Collections</a></li><li><a href="#">Trust &amp; safety</a></li></ul>
+        </div>
+        <a class="nav_feature" href="#">
+          <div class="nav_feature_img"><img src="https://images.unsplash.com/photo-1791782060323-4c0d70afacdb?auto=format&fit=crop&w=640&h=400&q=80" alt="" loading="lazy"></div>
+          <small>Featured</small>
+          <span>Analytics and AI in every program</span>
+        </a>
+      </div>
+
+      <div class="nav_panel" id="nav-insights" data-panel="insights">
+        <div class="nav_intro">
+          <h2>Insights.</h2>
+          <p>Blogs, case studies, videos and white papers from our teams about running customer experience at scale.</p>
+          <a class="nav_more" href="insights.html">All insights</a>
+        </div>
+        <div class="nav_col">
+          <h3>Read</h3>
+          <ul><li><a href="insights.html?type=blogs#all-insights">Blogs</a></li><li><a href="insights.html?type=case-studies#all-insights">Case Studies</a></li><li><a href="insights.html?type=white-papers#all-insights">White Papers</a></li></ul>
+        </div>
+        <div class="nav_col">
+          <h3>Watch</h3>
+          <ul><li><a href="insights.html?type=videos#all-insights">Videos</a></li></ul>
+        </div>
+        <a class="nav_feature" href="blog.html">
+          <div class="nav_feature_img"><img src="https://images.unsplash.com/photo-1626863905121-3b0c0ed7b94c?auto=format&fit=crop&w=640&h=400&q=80" alt="" loading="lazy"></div>
+          <small>Latest</small>
+          <span>The future of customer care</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="nav_dim" aria-hidden="true"></div>
+<!-- ask bar that floats under an open dropdown (Industry, Services, Insights); asking opens the AI search -->
+<form class="srch_form nav_ask" role="search" autocomplete="off" aria-label="Ask anything about ResultsCX">
+  <span class="srch_halo" aria-hidden="true"></span>
+  <svg class="srch_icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c.6 4.2 2.8 6.4 7 7-4.2.6-6.4 2.8-7 7-.6-4.2-2.8-6.4-7-7 4.2-.6 6.4-2.8 7-7z"/><path d="M19 15.5c.25 1.6 1 2.35 2.5 2.5-1.5.25-2.25 1-2.5 2.5-.25-1.5-1-2.25-2.5-2.5 1.5-.15 2.25-.9 2.5-2.5z"/></svg>
+  <input class="srch_input" type="text" name="q" placeholder="Ask anything about ResultsCX" autocomplete="off" spellcheck="false" aria-label="Ask anything about ResultsCX">
+  <span class="srch_ghost" aria-hidden="true"></span>
+  <button class="srch_go" type="submit" aria-label="Ask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+</form>
+
+<!-- phone / tablet menu -->
+<div class="nav_sheet" id="nav-sheet" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="nav_sheet_head">
+    <a class="nav_logo" href="home.html" aria-label="ResultsCX home"><img src="assets/resultscx-logo.svg" alt="ResultsCX" width="142" height="35"></a>
+    <button class="nav_close" type="button" aria-label="Close menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <ul class="nav_list">
+    <li><button class="nav_item" type="button" aria-expanded="false">Industry<svg class="nav_plus" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M9 2v14M2 9h14"/></svg></button>
+      <div class="nav_sub"><ul><li><a href="#">Healthcare</a></li><li><a href="#">Financial services</a></li><li><a href="#">Insurance</a></li><li><a href="#">Utilities</a></li><li><a href="#">Retail &amp; e-commerce</a></li><li><a href="#">Telecom &amp; media</a></li><li><a href="#">Travel &amp; hospitality</a></li><li><a href="#">Technology</a></li></ul></div></li>
+    <li><button class="nav_item" type="button" aria-expanded="false">Services<svg class="nav_plus" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M9 2v14M2 9h14"/></svg></button>
+      <div class="nav_sub"><ul><li><a href="#">Inbound support</a></li><li><a href="#">Chat &amp; messaging</a></li><li><a href="#">Back office</a></li><li><a href="#">Sales &amp; retention</a></li><li><a href="#">Collections</a></li><li><a href="#">Trust &amp; safety</a></li></ul></div></li>
+    <li><a class="nav_item" href="#">RCX Rubraik</a></li>
+    <li><button class="nav_item" type="button" aria-expanded="false">Insights<svg class="nav_plus" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M9 2v14M2 9h14"/></svg></button>
+      <div class="nav_sub"><ul><li><a href="insights.html">All insights</a></li><li><a href="insights.html?type=blogs#all-insights">Blogs</a></li><li><a href="insights.html?type=case-studies#all-insights">Case Studies</a></li><li><a href="insights.html?type=videos#all-insights">Videos</a></li><li><a href="insights.html?type=white-papers#all-insights">White Papers</a></li></ul></div></li>
+    <li><a class="nav_item" href="#">Careers</a></li>
+    <li><a class="nav_item" href="#">ESG</a></li>
+    <li><a class="nav_item" href="#">Why Results</a></li>
+  </ul>
+  <div class="nav_sheet_foot">
+    <div class="nav_region_seg" role="group" aria-label="Region">
+      <button type="button" data-region="US" aria-pressed="true">US</button>
+      <button type="button" data-region="UK" aria-pressed="false">UK</button>
+    </div>
+    <a class="nav_cta" href="#"><span class="nav_cta_label">Talk to us</span><span class="nav_cta_icon" aria-hidden="true"><span class="nav_cta_arrows"><svg viewBox="0 0 24 24"><use href="#jg-arrow"/></svg><svg viewBox="0 0 24 24"><use href="#jg-arrow"/></svg></span></span></a>
+  </div>
+</div>
+
+<script>
+(() => {
+  const nav = document.querySelector('.nav');
+  const drop = nav.querySelector('.nav_drop');
+  const dim = document.querySelector('.nav_dim');
+  const triggers = [...nav.querySelectorAll('.nav_link[data-panel]')];
+  const panels = [...drop.querySelectorAll('.nav_panel')];
+  const sheet = document.querySelector('.nav_sheet');
+  const burger = nav.querySelector('.nav_burger');
+  const desktop = matchMedia('(min-width: 1100px)');
+  let current = null, closeTimer = 0, lastY = scrollY;
+
+  /* turns into a frosted-glass bar once you scroll, and stays pinned to the top the whole way down */
+  function updateBar() {
+    const y = scrollY;
+    const open = !!current || sheet.classList.contains('is-open');
+    nav.classList.toggle('is-solid', y > 8 || open);
+    lastY = y;
+  }
+  addEventListener('scroll', updateBar, { passive: true });
+  updateBar();
+
+  /* desktop dropdown */
+  function openPanel(id) {
+    clearTimeout(closeTimer);
+    if (!desktop.matches) return;
+    const panel = panels.find(p => p.dataset.panel === id);
+    if (!panel) return closePanel();
+    current = id;
+    panels.forEach(p => p.classList.toggle('is-active', p === panel));
+    triggers.forEach(t => {
+      const on = t.dataset.panel === id;
+      t.classList.toggle('is-active', on);
+      t.setAttribute('aria-expanded', on);
+    });
+    nav.classList.remove('is-hidden');
+    drop.style.height = panel.offsetHeight + 'px';
+    /* the ask bar floats below the dropdown with clear space, centred on the bar */
+    placeAsk();
+    askBar.classList.add('is-on');
+    nav.classList.add('is-open');
+    dim.classList.add('is-on');
+    updateBar();
+  }
+  function closePanel() {
+    clearTimeout(closeTimer);
+    if (!current) return;
+    current = null;
+    panels.forEach(p => p.classList.remove('is-active'));
+    triggers.forEach(t => { t.classList.remove('is-active'); t.setAttribute('aria-expanded', 'false'); });
+    drop.style.height = '0px';
+    askBar.classList.remove('is-on');
+    nav.classList.remove('is-open');
+    dim.classList.remove('is-on');
+    updateBar();
+  }
+  const askBar = document.querySelector('.nav_ask');
+  const ASK_GAP = 44; /* space between the dropdown and the ask bar */
+  /* measured from where the dropdown really ends: its target height now, its real edge once it has opened */
+  function placeAsk() {
+    if (!current) return;
+    const top = drop.getBoundingClientRect().top;
+    askBar.style.top = (top + Math.max(drop.offsetHeight, parseFloat(drop.style.height) || 0) + ASK_GAP) + 'px';
+  }
+  drop.addEventListener('transitionend', e => { if (e.target === drop && current) placeAsk(); });
+  const askBusy = () => askBar.contains(document.activeElement) && askBar.querySelector('input').value; /* someone is typing in it */
+  const closeSoon = () => { clearTimeout(closeTimer); if (askBusy()) return; closeTimer = setTimeout(closePanel, 160); };
+  askBar.addEventListener('pointerenter', () => clearTimeout(closeTimer));
+  askBar.addEventListener('pointerleave', closeSoon);
+
+  triggers.forEach(t => {
+    t.addEventListener('mouseenter', () => openPanel(t.dataset.panel));
+    t.addEventListener('click', () => current === t.dataset.panel ? closePanel() : openPanel(t.dataset.panel));
+  });
+  nav.querySelectorAll('.nav_links a.nav_link:not([data-panel]), .nav_logo, .nav_right a').forEach(a =>
+    a.addEventListener('mouseenter', closeSoon));
+  nav.querySelector('.nav_shell').addEventListener('mouseenter', () => clearTimeout(closeTimer));
+  nav.querySelector('.nav_shell').addEventListener('mouseleave', closeSoon);
+  dim.addEventListener('click', closePanel);
+  dim.addEventListener('pointermove', closeSoon); // pointer has left the menu for the page
+  addEventListener('scroll', () => { if (current) closePanel(); }, { passive: true });
+  nav.addEventListener('focusout', e => { if (!nav.contains(e.relatedTarget) && !askBar.contains(e.relatedTarget)) closePanel(); });
+  askBar.addEventListener('focusout', e => { if (!nav.contains(e.relatedTarget) && !askBar.contains(e.relatedTarget)) closePanel(); });
+  addEventListener('resize', () => {
+    if (current) drop.style.height = panels.find(p => p.dataset.panel === current).offsetHeight + 'px';
+    if (desktop.matches) closeSheet(false); else closePanel();
+  });
+
+  /* phone / tablet sheet */
+  function openSheet() {
+    sheet.classList.add('is-open');
+    burger.setAttribute('aria-expanded', 'true');
+    document.documentElement.style.overflow = 'hidden';
+    updateBar();
+    sheet.querySelector('.nav_close').focus();
+  }
+  function closeSheet(refocus = true) {
+    if (!sheet.classList.contains('is-open')) return;
+    sheet.classList.remove('is-open');
+    burger.setAttribute('aria-expanded', 'false');
+    document.documentElement.style.overflow = '';
+    updateBar();
+    if (refocus) burger.focus();
+  }
+  burger.addEventListener('click', openSheet);
+  sheet.querySelector('.nav_close').addEventListener('click', () => closeSheet());
+  sheet.querySelectorAll('a').forEach(a => a.addEventListener('click', () => closeSheet(false)));
+  sheet.querySelectorAll('button.nav_item').forEach(b => b.addEventListener('click', () => {
+    const open = b.getAttribute('aria-expanded') !== 'true';
+    b.setAttribute('aria-expanded', open);
+    b.nextElementSibling.classList.toggle('is-open', open);
+  }));
+
+  addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (current) { const t = triggers.find(x => x.dataset.panel === current); closePanel(); t && t.focus(); }
+    closeSheet();
+  });
+})();
+</script>
+
+<!-- ============ AI search ============
+     Opens from the search button in the bar, or with Ctrl/Cmd + K or "/".
+     Answers come from the small site index in the script below (written by hand for now):
+     swap SEARCH_INDEX and the answer() function for a real AI search service when it is ready. -->
+<div class="srch" id="site-search" role="dialog" aria-modal="true" aria-label="Search ResultsCX" hidden>
+  <div class="srch_panel">
+    <form class="srch_form" role="search" autocomplete="off">
+      <span class="srch_halo" aria-hidden="true"></span>
+      <svg class="srch_icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c.6 4.2 2.8 6.4 7 7-4.2.6-6.4 2.8-7 7-.6-4.2-2.8-6.4-7-7 4.2-.6 6.4-2.8 7-7z"/><path d="M19 15.5c.25 1.6 1 2.35 2.5 2.5-1.5.25-2.25 1-2.5 2.5-.25-1.5-1-2.25-2.5-2.5 1.5-.15 2.25-.9 2.5-2.5z"/></svg>
+      <input class="srch_input" type="search" name="q" placeholder="Ask anything about ResultsCX" autocomplete="off" spellcheck="false" aria-label="Ask anything about ResultsCX" aria-controls="srch-results">
+      <span class="srch_ghost" aria-hidden="true"></span>
+      <button class="srch_go" type="submit" aria-label="Ask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+    </form>
+
+    <div class="srch_body" id="srch-results" aria-live="polite">
+      <!-- before typing: suggestions and quick links -->
+      <div class="srch_start">
+        <p class="srch_label">Try asking</p>
+        <div class="srch_chips">
+          <button type="button" class="srch_chip">What is RCX Rubraik?</button>
+          <button type="button" class="srch_chip">Which industries do you serve?</button>
+          <button type="button" class="srch_chip">How do you use AI in customer care?</button>
+          <button type="button" class="srch_chip">Show me recent client results</button>
+          <button type="button" class="srch_chip">Who recognises ResultsCX?</button>
+        </div>
+        <p class="srch_label">Quick links</p>
+        <ul class="srch_quick">
+          <li><a href="insights.html">Insights <span>Research, guides and stories</span></a></li>
+          <li><a href="home.html#case-studies">Case studies <span>Results for our clients</span></a></li>
+          <li><a href="home.html#capabilities">RCX Rubraik <span>Our AI platform</span></a></li>
+          <li><a href="home.html#careers">Careers <span>Life at ResultsCX</span></a></li>
+        </ul>
+      </div>
+
+      <!-- after asking: AI overview (Google style) and matching pages (Apple style) -->
+      <div class="srch_answer" hidden>
+        <div class="srch_ai">
+          <p class="srch_ai_head"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.7 4.6 2.9 6.8 7.5 7.5-4.6.7-6.8 2.9-7.5 7.5-.7-4.6-2.9-6.8-7.5-7.5 4.6-.7 6.8-2.9 7.5-7.5z" fill="currentColor"/></svg>AI overview</p>
+          <div class="srch_think" aria-hidden="true"><i></i><i></i><i></i></div>
+          <p class="srch_ai_text"></p>
+          <div class="srch_sources"></div>
+        </div>
+        <p class="srch_label srch_label_results">Pages</p>
+        <ul class="srch_results"></ul>
+        <p class="srch_note">AI answers can make mistakes. Check the linked pages for full details.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  /* ---------- AI search ---------- */
+  const box = document.getElementById('site-search');
+  if (!box) return;
+  const panel = box.querySelector('.srch_panel');
+  const form = box.querySelector('.srch_form'), input = box.querySelector('.srch_input');
+  const start = box.querySelector('.srch_start'), answerBox = box.querySelector('.srch_answer');
+  const think = box.querySelector('.srch_think'), aiText = box.querySelector('.srch_ai_text');
+  const sources = box.querySelector('.srch_sources'), results = box.querySelector('.srch_results');
+  const resultsLabel = box.querySelector('.srch_label_results');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let lastFocus = null, typing = 0, runId = 0;
+
+  /* what the search knows: pages and articles on the site (placeholder copy, edit freely) */
+  const SEARCH_INDEX = [
+    { t: 'RCX Rubraik', u: 'home.html#capabilities', k: 'Platform', d: 'Our AI platform for customer operations: real-time assistance, automation and analytics.', w: 'rubraik rcx platform ai assist automation agent assist analytics capabilities' },
+    { t: 'Industries we serve', u: 'home.html#industries', k: 'Home', d: 'Healthcare, financial services, insurance, retail, technology, telecom, media and utilities.', w: 'industry industries healthcare health bank banking finance financial insurance retail ecommerce technology tech telecom media utilities sector' },
+    { t: 'Case studies', u: 'home.html#case-studies', k: 'Home', d: 'Higher CSAT, faster ramp-up and new revenue for our clients.', w: 'case study studies results outcomes csat clients revenue proof' },
+    { t: 'Analyst recognition', u: 'home.html#recognition', k: 'Home', d: 'Everest Group, Avasant and HFS Research on ResultsCX.', w: 'analyst analysts recognition award awards everest avasant hfs peak matrix radarview leader innovator' },
+    { t: 'Careers at ResultsCX', u: 'home.html#careers', k: 'Careers', d: 'Life at ResultsCX and open roles across our delivery centers.', w: 'career careers job jobs hiring work join people culture apply role roles' },
+    { t: 'Insights', u: 'insights.html', k: 'Insights', d: 'Research, guides, case studies, videos and white papers.', w: 'insights blog blogs articles research white paper papers videos news' },
+    { t: 'Inside RCX Rubraik: agents and AI working side by side', u: 'blog.html', k: 'Video', d: 'How the platform supports advocates in real time with answers, next steps and summaries.', w: 'rubraik ai agents advocates real time assist video' },
+    { t: 'Accountable AI for regulated customer operations', u: 'blog.html', k: 'Video', d: 'Where automation fits in regulated industries, and the controls that keep it explainable.', w: 'ai accountable regulated compliance automation explainable financial' },
+    { t: 'The CX operating model for the AI era', u: 'blog.html', k: 'White Paper', d: 'How people, platforms and processes change as AI takes on routine work.', w: 'ai operating model automation people process white paper' },
+    { t: 'How a national health plan cut member wait times by 38%', u: 'blog.html', k: 'Case Study', d: 'Staffing, AI routing and coaching changes during open enrollment.', w: 'healthcare health plan member wait times enrollment case study results' },
+    { t: 'Harnessing data and AI to close the health care gap', u: 'blog.html', k: 'Case Study', d: 'AI-guided outreach that helps health plans lift outcomes.', w: 'healthcare health data ai outreach case study' },
+    { t: 'Turning retail service calls into repeat revenue', u: 'blog.html', k: 'Case Study', d: 'Advocates who solve problems and recommend the right products.', w: 'retail sales revenue service calls case study' },
+    { t: 'Creating a secure work-at-home CX environment', u: 'blog.html', k: 'Blog', d: 'Protecting customer data and quality with a remote workforce.', w: 'security secure work at home remote data protection' },
+    { t: 'Why first-contact resolution still decides customer loyalty', u: 'blog.html', k: 'Blog', d: 'Fixing more issues the first time, across every channel.', w: 'first contact resolution loyalty fcr customer satisfaction' },
+    { t: 'Talk to us', u: '#', k: 'Contact', d: 'Tell us about your customers and goals and an expert will reply.', w: 'contact talk sales price pricing quote demo expert call reach' },
+  ];
+
+  /* hand-written answers for the questions people ask most */
+  const ANSWERS = [
+    { m: /rubraik|platform|\brcx\b/i, a: 'RCX Rubraik is the ResultsCX AI platform for customer operations. It helps advocates in real time with answers, next steps and conversation summaries, automates routine requests, and turns every conversation into insight, so people can focus on the moments that need empathy and judgment.', s: [0, 6] },
+    { m: /industr|healthcare|health|bank|financ|insur|retail|telecom|utilit|media|sector/i, a: 'ResultsCX runs customer experience programs for healthcare, banking and financial services, insurance, retail and e-commerce, technology, telecom, media and utilities. Each one is shaped around the sector: its rules, its customers and its busiest seasons, such as open enrollment in healthcare or peak season in retail.', s: [1, 9, 11] },
+    { m: /\bai\b|artificial|automat|agent|machine/i, a: 'ResultsCX combines AI with human expertise. Automation handles repeatable requests, AI assists advocates live with answers and next steps, and analytics turn conversations into insight. Accountable AI controls keep every AI-assisted decision explainable, which matters in regulated industries.', s: [7, 8, 6] },
+    { m: /case|result|outcome|client|proof|csat/i, a: 'Recent client results include 12% higher CSAT for a leading health plan during annual enrollment, a 96.5% quality score for a UK insurer\u2019s 476 new agents within six weeks, and $20M in recurring revenue for a streaming provider\u2019s frontline team. RCX Rubraik also assists more than 5 million interactions a year.', s: [2, 9, 11] },
+    { m: /analyst|award|recogni|everest|avasant|hfs|leader|matrix/i, a: 'Industry analysts recognise ResultsCX as a Leader in Everest Group\u2019s Healthcare CXM Intelligent Operations PEAK Matrix\u00ae, an Innovator in Avasant\u2019s CX Center RadarView\u2122, a Major Contender in Everest\u2019s CXM Services PEAK Matrix\u00ae and a Horizon 1 Disruptor for HFS Research customer experience service providers.', s: [3] },
+    { m: /career|job|hiring|join|work for|role/i, a: 'ResultsCX hires advocates, team leaders and specialists across its global delivery centers. The Careers section shows what life at ResultsCX is like and where to find open roles.', s: [4] },
+    { m: /contact|talk|sales|price|pricing|quote|demo/i, a: 'Tell us about your customers and your goals, and a ResultsCX expert will get back to you. You can reach the team from the Talk to us button at the top of every page.', s: [14] },
+  ];
+
+  /* everyday words that should not decide which pages match */
+  const STOP = new Set('a an and are about can do does for from have how i in is it me of on our show tell the to us we what which who why with you your'.split(' '));
+  const words = q => q.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(w => w.length > 1 && !STOP.has(w))
+    .map(w => w.length > 4 ? w.replace(/(ies|es|s)$/, '') : w); /* industries -> industr, serves -> serv */
+  function rank(q) {
+    const ws = words(q);
+    return SEARCH_INDEX.map((e, i) => {
+      const hay = (e.t + ' ' + e.d + ' ' + e.w).toLowerCase();
+      const score = ws.reduce((n, w) => n + (hay.includes(w) ? (e.t.toLowerCase().includes(w) ? 3 : 1) : 0), 0);
+      return { e, i, score };
+    }).filter(r => r.score > 0).sort((a, b) => b.score - a.score);
+  }
+  function answer(q) {
+    const hit = ANSWERS.find(x => x.m.test(q));
+    const ranked = rank(q);
+    if (hit) return { text: hit.a, src: hit.s.map(i => SEARCH_INDEX[i]) };
+    if (ranked.length) return { text: `Here is what ResultsCX has on \u201c${q.trim()}\u201d: ${ranked.slice(0, 2).map(r => r.e.d.replace(/\.$/, '')).join('; ')}. The pages below go into more detail.`, src: ranked.slice(0, 3).map(r => r.e) };
+    return { text: `I couldn\u2019t find anything about \u201c${q.trim()}\u201d on the ResultsCX site yet. Try asking about RCX Rubraik, the industries we serve, our client results or careers, or talk to our team directly.`, src: [SEARCH_INDEX[14]] };
+  }
+
+  const esc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const item = e => `<li><a href="${e.u}"><b>${esc(e.t)}</b><span>${esc(e.k)} \u00b7 ${esc(e.d)}</span></a></li>`;
+
+  /* pages list follows every keystroke; the AI overview runs on Enter or a suggestion */
+  function showPages(q) {
+    const ranked = rank(q).slice(0, 5);
+    results.innerHTML = ranked.map(r => item(r.e)).join('');
+    resultsLabel.hidden = !ranked.length;
+  }
+  function ask(q) {
+    if (!q.trim()) return;
+    const id = ++runId;
+    clearInterval(typing);
+    start.hidden = true; answerBox.hidden = false;
+    showPages(q);
+    aiText.textContent = ''; sources.innerHTML = '';
+    think.hidden = false;
+    const res = answer(q);
+    setTimeout(() => {
+      if (id !== runId) return;
+      think.hidden = true;
+      const done = () => { sources.innerHTML = res.src.map(e => `<a class="srch_src" href="${e.u}">${esc(e.t)}</a>`).join(''); };
+      if (still) { aiText.textContent = res.text; return done(); }
+      const parts = res.text.split(' '); let n = 0;
+      typing = setInterval(() => {           /* the answer writes itself in, a few words at a time */
+        if (id !== runId) return clearInterval(typing);
+        n += 2; aiText.textContent = parts.slice(0, n).join(' ');
+        if (n >= parts.length) { clearInterval(typing); done(); }
+      }, 45);
+    }, still ? 0 : 700);
+  }
+
+  /* example questions type themselves into the empty field (same as the Home page ask box) */
+  const ghost = box.querySelector('.srch_ghost');
+  const EXAMPLES = ['What is RCX Rubraik?', 'Which industries do you serve?', 'How do you use AI in customer care?', 'Are you hiring?'];
+  let ex = 0, pos = 0, del = false, ghostTimer = 0;
+  const typeGhost = () => {
+    if (box.hidden) return;
+    const t = EXAMPLES[ex];
+    if (!del) { pos++; if (pos > t.length) { del = true; ghostTimer = setTimeout(typeGhost, 1800); return; } }
+    else { pos--; if (pos === 0) { del = false; ex = (ex + 1) % EXAMPLES.length; } }
+    ghost.textContent = t.slice(0, pos);
+    ghostTimer = setTimeout(typeGhost, del ? 28 : 55);
+  };
+  const syncText = () => form.classList.toggle('has-text', !!input.value);
+
+  /* the green spark: a point travelling along the pill's outline; it drifts round by itself and,
+     while the pointer is over the field, glides to the nearest spot on the edge */
+  let d = 0, goal = null, last = 0, sparkOn = false;
+  const geo = () => { const w = form.offsetWidth, h = form.offsetHeight, r = h / 2, L = w - h; return { w, h, r, L, P: 2 * L + 2 * Math.PI * r }; };
+  const point = (g, t) => {
+    t = ((t % g.P) + g.P) % g.P;
+    if (t < g.L) return [g.r + t, 0];
+    t -= g.L;
+    if (t < Math.PI * g.r) { const a = -Math.PI / 2 + t / g.r; return [g.w - g.r + Math.cos(a) * g.r, g.r + Math.sin(a) * g.r]; }
+    t -= Math.PI * g.r;
+    if (t < g.L) return [g.w - g.r - t, g.h];
+    t -= g.L; const a = Math.PI / 2 + t / g.r; return [g.r + Math.cos(a) * g.r, g.r + Math.sin(a) * g.r];
+  };
+  const nearest = (g, x, y) => {
+    if (x >= g.r && x <= g.w - g.r) return y < g.r ? x - g.r : g.L + Math.PI * g.r + (g.w - g.r - x);
+    if (x > g.w - g.r) { const a = Math.atan2(y - g.r, x - (g.w - g.r)); return g.L + (a + Math.PI / 2) * g.r; }
+    let a = Math.atan2(y - g.r, x - g.r); if (a < Math.PI / 2) a += 2 * Math.PI;
+    return 2 * g.L + Math.PI * g.r + (a - Math.PI / 2) * g.r;
+  };
+  form.addEventListener('pointermove', e => { const r = form.getBoundingClientRect(); goal = nearest(geo(), e.clientX - r.left, e.clientY - r.top); });
+  form.addEventListener('pointerleave', () => { goal = null; });
+  const spin = now => {
+    if (box.hidden) { sparkOn = false; return; }               /* only runs while the search is open */
+    const dt = Math.min(.05, (now - (last || now)) / 1000); last = now;
+    const g = geo();
+    if (goal === null) d += (still ? 0 : g.P / 6) * dt;          /* one lap every 6 s */
+    else { const diff = ((goal - d) % g.P + g.P * 1.5) % g.P - g.P / 2; d += diff * Math.min(1, dt * 10); }
+    const [x, y] = point(g, d);
+    form.style.setProperty('--sx', (x + 2).toFixed(1) + 'px');
+    form.style.setProperty('--sy', (y + 2).toFixed(1) + 'px');
+    requestAnimationFrame(spin);
+  };
+  const startEffects = () => {
+    clearTimeout(ghostTimer);
+    if (still) ghost.textContent = EXAMPLES[0]; else { pos = 0; del = false; typeGhost(); }
+    if (!sparkOn) { sparkOn = true; last = 0; requestAnimationFrame(spin); }
+  };
+
+  let pageTimer = 0;
+  input.addEventListener('input', () => {
+    syncText();
+    const q = input.value;
+    clearTimeout(pageTimer);
+    if (!q.trim()) { runId++; clearInterval(typing); start.hidden = false; answerBox.hidden = true; return; }
+    pageTimer = setTimeout(() => {
+      if (answerBox.hidden) { start.hidden = true; answerBox.hidden = false; aiText.textContent = 'Press Enter to ask.'; think.hidden = true; sources.innerHTML = ''; }
+      showPages(q);
+    }, 120);
+  });
+  form.addEventListener('submit', e => { e.preventDefault(); ask(input.value); });
+  box.querySelectorAll('.srch_chip').forEach(c => c.addEventListener('click', () => { input.value = c.textContent; syncText(); ask(c.textContent); input.focus(); }));
+
+  /* open / close: the panel docks under the menu bar, which turns solid and squares its bottom corners */
+  const nav = document.querySelector('.nav'), bar = nav && nav.querySelector('.nav_bar');
+  function dock() {
+    if (!bar) return;
+    const r = bar.getBoundingClientRect();
+    box.style.setProperty('--srch-x', r.left + 'px');
+    box.style.setProperty('--srch-y', r.bottom + 'px');
+    box.style.setProperty('--srch-w', r.width + 'px');
+  }
+  function open() {
+    if (!box.hidden) return;
+    lastFocus = document.activeElement;
+    if (nav && nav.querySelector('.nav_panel.is-active')) document.querySelector('.nav_dim').click(); /* close an open dropdown first */
+    if (nav) { nav.classList.remove('is-hidden'); nav.classList.add('is-solid', 'is-open', 'is-searching'); }
+    document.querySelectorAll('.nav_search').forEach(b => b.classList.add('is-active'));
+    box.hidden = false;
+    document.documentElement.classList.add('srch-open');
+    /* the bar may be sliding into its compact shape: follow it until it settles */
+    const t0 = performance.now();
+    const follow = () => { dock(); if (performance.now() - t0 < 500 && !box.hidden) requestAnimationFrame(follow); };
+    requestAnimationFrame(() => { follow(); box.classList.add('is-open'); });
+    setTimeout(() => input.focus(), 60);
+    startEffects();
+  }
+  function close() {
+    if (box.hidden) return;
+    box.classList.remove('is-open');
+    document.documentElement.classList.remove('srch-open');
+    document.querySelectorAll('.nav_search').forEach(b => b.classList.remove('is-active'));
+    if (nav) {
+      nav.classList.remove('is-searching');
+      if (!nav.querySelector('.nav_panel.is-active')) nav.classList.remove('is-open');
+      nav.classList.toggle('is-solid', scrollY > 8 || nav.classList.contains('is-open'));
+    }
+    setTimeout(() => { box.hidden = true; }, still ? 0 : 300);
+    if (lastFocus) lastFocus.focus();
+  }
+  addEventListener('resize', () => { if (!box.hidden) dock(); });
+
+  /* the ask bar under the dropdowns: asking there opens the search with the question */
+  const askBar = document.querySelector('.nav_ask');
+  if (askBar) {
+    const askInput = askBar.querySelector('.srch_input'), askGhost = askBar.querySelector('.srch_ghost');
+    askInput.addEventListener('input', () => askBar.classList.toggle('has-text', !!askInput.value));
+    askBar.addEventListener('submit', e => {
+      e.preventDefault();
+      const q = askInput.value.trim();
+      document.querySelector('.nav_dim').click();            /* close the dropdown */
+      open();
+      if (q) { input.value = q; syncText(); ask(q); }
+      askInput.value = ''; askBar.classList.remove('has-text');
+    });
+    /* typed examples and the travelling green spark, only while the bar is showing */
+    let ai = 0, ap = 0, adel = false, aLast = 0, aD = 0, aGoal = null, running = false;
+    const aType = () => {
+      if (!askBar.classList.contains('is-on')) { running = false; return; }
+      const t = EXAMPLES[ai];
+      if (!adel) { ap++; if (ap > t.length) { adel = true; return setTimeout(aType, 1800); } }
+      else { ap--; if (ap === 0) { adel = false; ai = (ai + 1) % EXAMPLES.length; } }
+      askGhost.textContent = t.slice(0, ap);
+      setTimeout(aType, adel ? 28 : 55);
+    };
+    const aGeo = () => { const w = askBar.offsetWidth, h = askBar.offsetHeight, r = h / 2, L = w - h; return { w, h, r, L, P: 2 * L + 2 * Math.PI * r }; };
+    askBar.addEventListener('pointermove', e => { const r = askBar.getBoundingClientRect(); aGoal = nearest(aGeo(), e.clientX - r.left, e.clientY - r.top); });
+    askBar.addEventListener('pointerleave', () => { aGoal = null; });
+    const aSpin = now => {
+      if (!askBar.classList.contains('is-on')) return;
+      const dt = Math.min(.05, (now - (aLast || now)) / 1000); aLast = now;
+      const g = aGeo();
+      if (aGoal === null) aD += (still ? 0 : g.P / 6) * dt;
+      else { const diff = ((aGoal - aD) % g.P + g.P * 1.5) % g.P - g.P / 2; aD += diff * Math.min(1, dt * 10); }
+      const [x, y] = point(g, aD);
+      askBar.style.setProperty('--sx', (x + 2).toFixed(1) + 'px');
+      askBar.style.setProperty('--sy', (y + 2).toFixed(1) + 'px');
+      requestAnimationFrame(aSpin);
+    };
+    new MutationObserver(() => {
+      if (askBar.classList.contains('is-on') && !running) {
+        running = true; aLast = 0;
+        if (still) askGhost.textContent = EXAMPLES[0]; else { ap = 0; adel = false; aType(); }
+        requestAnimationFrame(aSpin);
+      }
+    }).observe(askBar, { attributes: true, attributeFilter: ['class'] });
+  }
+  /* opening one of the menu's own dropdowns (by hover or click) closes the search */
+  new MutationObserver(() => {
+    if (!box.hidden && box.classList.contains('is-open') && nav.querySelector('.nav_panel.is-active')) close();
+  }).observe(nav, { subtree: true, attributes: true, attributeFilter: ['class'] });
+  document.querySelectorAll('.nav_search').forEach(b => b.addEventListener('click', open));
+  /* AI Mode button: as the cursor nears, a blue and a green light gather on the edge closest to it */
+  const aiBtns = [...document.querySelectorAll('.nav_search')];
+  const REACH = 80; /* px around the button where the glow starts */
+  const SPREAD = 34; /* px along the outline between the blue and the green light */
+  /* a pill's outline, measured as a distance from the top-left of its straight top edge, clockwise */
+  const pill = (w, h) => { const r = h / 2, L = Math.max(0, w - h); return { w, h, r, L, P: 2 * L + 2 * Math.PI * r }; };
+  const onEdge = (g, t) => {
+    t = ((t % g.P) + g.P) % g.P;
+    if (t < g.L) return [g.r + t, 0];
+    t -= g.L;
+    if (t < Math.PI * g.r) { const a = -Math.PI / 2 + t / g.r; return [g.w - g.r + Math.cos(a) * g.r, g.r + Math.sin(a) * g.r]; }
+    t -= Math.PI * g.r;
+    if (t < g.L) return [g.w - g.r - t, g.h];
+    t -= g.L; const a = Math.PI / 2 + t / g.r; return [g.r + Math.cos(a) * g.r, g.r + Math.sin(a) * g.r];
+  };
+  const nearestOnEdge = (g, x, y) => {
+    if (x >= g.r && x <= g.w - g.r) return y < g.r ? x - g.r : g.L + Math.PI * g.r + (g.w - g.r - x);
+    if (x > g.w - g.r) { const a = Math.atan2(y - g.r, x - (g.w - g.r)); return g.L + (a + Math.PI / 2) * g.r; }
+    let a = Math.atan2(y - g.r, x - g.r); if (a < Math.PI / 2) a += 2 * Math.PI;
+    return 2 * g.L + Math.PI * g.r + (a - Math.PI / 2) * g.r;
+  };
+  let px = -1e4, py = -1e4, glowFrame = 0;
+  const glow = () => {
+    glowFrame = 0;
+    aiBtns.forEach(b => {
+      if (!b.offsetParent) return;
+      const r = b.getBoundingClientRect();
+      const dx = Math.max(r.left - px, 0, px - r.right), dy = Math.max(r.top - py, 0, py - r.bottom);
+      const near = Math.max(0, 1 - Math.hypot(dx, dy) / REACH);
+      b.style.setProperty('--gs', near.toFixed(3));
+      if (!near) return;
+      const g = pill(r.width, r.height), d = nearestOnEdge(g, px - r.left, py - r.top);
+      const [x1, y1] = onEdge(g, d - SPREAD / 2), [x2, y2] = onEdge(g, d + SPREAD / 2);
+      b.style.setProperty('--l1x', x1.toFixed(1) + 'px'); b.style.setProperty('--l1y', y1.toFixed(1) + 'px');
+      b.style.setProperty('--l2x', x2.toFixed(1) + 'px'); b.style.setProperty('--l2y', y2.toFixed(1) + 'px');
+    });
+  };
+  addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; if (!glowFrame) glowFrame = requestAnimationFrame(glow); }, { passive: true });
+  document.addEventListener('pointerleave', () => { px = py = -1e4; glow(); });
+  box.addEventListener('click', e => { if (!panel.contains(e.target)) close(); }); /* click on the dimmed page */
+  box.addEventListener('click', e => { if (e.target.closest('a')) close(); });
+  document.addEventListener('keydown', e => {
+    const typingInField = /input|textarea|select/i.test(document.activeElement.tagName) || document.activeElement.isContentEditable;
+    if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !typingInField)) { e.preventDefault(); box.hidden ? open() : input.focus(); }
+    else if (e.key === 'Escape' && !box.hidden) { e.preventDefault(); close(); }
+    else if (e.key === 'Tab' && !box.hidden) {           /* keep keyboard focus inside the search */
+      const f = [...panel.querySelectorAll('input, button, a[href]')].filter(x => x.offsetParent);
+      if (!f.length) return;
+      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    }
+  });
+})();
+</script>
+
+<script>
+(() => {
+  /* region switch: US / UK. The choice is remembered on this device; point each region at its own
+     site or page when those exist */
+  const NAMES = { US: 'United States', UK: 'United Kingdom' };
+  const btn = document.querySelector('.nav_lang'), menu = document.getElementById('nav-region-menu');
+  if (!btn || !menu) return;
+  const items = [...menu.querySelectorAll('[data-region]')], seg = [...document.querySelectorAll('.nav_region_seg [data-region]')];
+  let region = 'US';
+  try { region = localStorage.getItem('rcx-region') || 'US'; } catch (e) {}
+  const set = r => {
+    region = NAMES[r] ? r : 'US';
+    try { localStorage.setItem('rcx-region', region); } catch (e) {}
+    document.querySelectorAll('.nav_lang_cur').forEach(el => { el.textContent = region; });
+    btn.setAttribute('aria-label', 'Region: ' + NAMES[region]);
+    items.forEach(i => i.setAttribute('aria-checked', i.dataset.region === region));
+    seg.forEach(b => b.setAttribute('aria-pressed', b.dataset.region === region));
+    document.documentElement.dataset.region = region;
+  };
+  const toggle = open => {
+    /* opening it closes a big dropdown (Industry, Services, Insights) that is open under the bar */
+    if (open && document.querySelector('.nav_panel.is-active')) document.querySelector('.nav_dim').click();
+    menu.hidden = !open;
+    btn.setAttribute('aria-expanded', open);
+    if (open) (items.find(i => i.dataset.region === region) || items[0]).focus();
+  };
+  btn.addEventListener('click', e => { e.stopPropagation(); toggle(menu.hidden); });
+  items.forEach(i => i.addEventListener('click', () => { set(i.dataset.region); toggle(false); btn.focus(); }));
+  seg.forEach(b => b.addEventListener('click', () => set(b.dataset.region)));
+  document.addEventListener('click', e => { if (!menu.hidden && !e.target.closest('.nav_region')) toggle(false); });
+  document.addEventListener('keydown', e => {
+    if (menu.hidden) return;
+    if (e.key === 'Escape') { toggle(false); btn.focus(); }
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      const n = items.indexOf(document.activeElement);
+      items[(n + (e.key === 'ArrowDown' ? 1 : items.length - 1)) % items.length].focus();
+    }
+  });
+  /* opening a menu dropdown or the search closes this one */
+  document.querySelectorAll('.nav_link[data-panel], .nav_search').forEach(el => el.addEventListener('pointerenter', () => toggle(false)));
+  set(region);
+})();
+</script>
+<!-- /include: header.html -->
+<!-- include: icons.html -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="jg-chev" viewBox="0 0 10 16"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="jg-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 5.5 19.5 12 13 18.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<!-- /include: icons.html -->
+
+<section class="cfh_wrap" aria-label="Insights">
+
+  <div class="cfh_top">
+    <h1 class="cfh_title">
+      <span class="cfh_title_line">Stay informed.</span>
+      <span class="cfh_title_line cfh_title_dim">Stay ahead.</span>
+    </h1>
+    <p class="cfh_note">Ideas, research and stories from our teams on customer experience, <b class="cfh_note_ink">new every week</b>.</p>
+  </div>
+
+  <div class="cfh_stage"><div class="cfh_file"></div></div>
+
+  <!-- Edit the cards here: photo, name, type (Blog / Case Study / Video / White Paper), line, alt text, focal point. Photos: assets/hero and assets/features. -->
+  <ul class="cfh_data">
+    <li data-img="assets/hero/laptop-plants.jpg" data-pos="55% 50%" data-type="Case Study" data-line="5 actions to boost your peak season confidence" data-alt="Man working on a laptop among plants">Peak season confidence</li>
+    <li data-img="assets/hero/street-headphones.jpg" data-pos="55% 40%" data-type="White Paper" data-line="Striking the right balance in regulated markets" data-alt="Woman with headphones on a busy street">Human and AI-driven CX</li>
+    <li data-img="assets/hero/design-desk.jpg" data-pos="55% 55%" data-type="Case Study" data-line="Why consumer behaviour is the new competitive edge" data-alt="Designer at a desk with a tablet">The sales evolution</li>
+    <li data-img="assets/hero/glass-building.jpg" data-pos="62% 50%" data-type="Video" data-line="Consumer Duty: good outcomes for vulnerable customers" data-alt="Woman outside a glass office building">Vulnerable customers</li>
+    <li data-img="assets/hero/two-monitors.jpg" data-pos="30% 50%" data-type="Case Study" data-line="A new era in customer experience and operations" data-alt="Woman working at two monitors">Complaints outlook</li>
+    <li data-img="assets/hero/sofa-laptop.jpg" data-pos="50% 45%" data-type="Blog" data-line="A road less travelled: assessing your approach" data-alt="Two colleagues on a sofa with a laptop">Rethinking remediation</li>
+    <li data-img="assets/hero/laptop-store.jpg" data-pos="62% 55%" data-type="White Paper" data-line="The current state of Financial Ombudsman complaints" data-alt="Woman with a laptop in a clothing store">FOS complaints update</li>
+    <li data-img="assets/hero/team-bench.jpg" data-pos="50% 40%" data-type="Case Study" data-line="7 trends shaping technology industry growth" data-alt="Team around a laptop on a green bench">CX trends in tech</li>
+    <li data-img="assets/hero/orange-smile.jpg" data-pos="38% 40%" data-type="White Paper" data-line="AI, personalisation, social care and omnichannel" data-alt="Smiling woman in orange at work">The future of retail CX</li>
+    <li data-img="assets/hero/window-portrait.jpg" data-pos="45% 45%" data-type="Case Study" data-line="Social media moderation and brand reputation" data-alt="Man with glasses looking out a window">Guard your brand</li>
+    <li data-img="assets/hero/phone-sofa.jpg" data-pos="55% 45%" data-type="Blog" data-line="Harnessing data and AI to close the gap" data-alt="Person on a sofa reading a phone">Health care gap</li>
+    <li data-img="assets/hero/lab-test-tube.jpg" data-pos="55% 40%" data-type="Video" data-line="How care delivery is changing this year" data-alt="Scientist holding up a test tube">AI and empathy in care</li>
+    <li data-img="assets/hero/cafe-talk.jpg" data-pos="45% 50%" data-type="Blog" data-line="Delivering for customers and realising value" data-alt="Three people talking at a cafe table">CX as a competitive edge</li>
+    <li data-img="assets/hero/tablet-picnic.jpg" data-pos="50% 45%" data-type="Video" data-line="A beacon of excellence in the contact centre industry" data-alt="Woman reading a tablet on a picnic blanket">Bulgaria's CX workforce</li>
+    <li data-img="assets/hero/phone-armchair.jpg" data-pos="35% 50%" data-type="White Paper" data-line="Protecting your brand's reputation at peak" data-alt="Woman in an armchair looking at her phone">When demand surges</li>
+    <li data-img="assets/features/tablet-terrace.jpg" data-pos="62% 50%" data-type="Blog" data-line="Key measures and best practices for success" data-alt="Man with a tablet and coffee on a terrace">Call centre metrics</li>
+    <li data-img="assets/hero/laptop-laughing.jpg" data-pos="45% 50%" data-type="Video" data-line="Engaging customers on social: insights from experts" data-alt="Two colleagues laughing at a laptop">Social experience</li>
+    <li data-img="assets/features/charts-wall.jpg" data-pos="45% 50%" data-type="Blog" data-line="A guide to contact centre solution providers" data-alt="Woman studying charts on a glass wall">Choosing a CX partner</li>
+    <li data-img="assets/features/tablet-window.jpg" data-pos="40% 50%" data-type="White Paper" data-line="CX analytics for better customer journeys" data-alt="Woman drawing on a tablet by a window">From insight to action</li>
+    <li data-img="assets/hero/window-portrait.jpg" data-pos="45% 45%" data-type="Case Study" data-line="How analysis lifts customer experience" data-alt="Man with glasses looking out a window">Speech and text analytics</li>
+    <li data-img="assets/hero/laptop-plants.jpg" data-pos="55% 50%" data-type="Video" data-line="Overcoming the hesitations" data-alt="Man working on a laptop among plants">Chatbots in retail CX</li>
+    <li data-img="assets/hero/sofa-laptop.jpg" data-pos="50% 45%" data-type="White Paper" data-line="Augmenting the healthcare customer experience" data-alt="Two colleagues on a sofa with a laptop">Digital healthcare CX</li>
+    <li data-img="assets/hero/tablet-picnic.jpg" data-pos="50% 45%" data-type="Video" data-line="7 essential guidelines for a secure CX setup" data-alt="Woman reading a tablet on a picnic blanket">Secure work at home</li>
+    <li data-img="assets/hero/design-desk.jpg" data-pos="55% 55%" data-type="Blog" data-line="AI-powered knowledge bases for customer support" data-alt="Designer at a desk with a tablet">Knowledge as a service</li>
+  </ul>
+</section>
+
+<script>
+(() => {
+  /* ---------------- settings ---------------- */
+  const CONFIG = {
+    count: 24,        // cards standing in the file (max = items in the list)
+    angle: 45,        // how far the file turns toward you (deg, rotateY)
+    tilt: -15,        // camera tilt (deg, rotateX)
+    lift: 0.38,       // hover lift, as a fraction of card width
+    falloff: 1.06,    // how many neighbours lift with the pointer (gaussian sigma, in cards)
+    openNeighbours: 0.36, // how much neighbours rise with an opened card
+    speed: 5.2,       // base settle rate (1/s)
+  };
+
+  const wrap = document.querySelector('.cfh_wrap');
+  const stage = wrap.querySelector('.cfh_stage');
+  const file = wrap.querySelector('.cfh_file');
+  const items = [...wrap.querySelectorAll('.cfh_data li')].slice(0, CONFIG.count);
+  const N = items.length;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const coarse = matchMedia('(pointer: coarse)').matches;
+
+  /* ---------------- build cards ---------------- */
+  const cards = items.map((li, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'cfh_card';
+    const name = li.textContent.trim();
+    b.setAttribute('aria-label', `${name}, ${li.dataset.type}`);
+    b.dataset.label = `${name}, ${li.dataset.type}`;
+    b.setAttribute('aria-expanded', 'false');
+    b.innerHTML = `
+      <img class="cfh_card_img" alt="" decoding="async" draggable="false">
+      <span class="cfh_card_head"><span class="cfh_card_name"></span><span class="cfh_card_type"></span></span>
+      <span class="cfh_card_line"></span>
+      <span class="nav_cta cfh_card_read" aria-hidden="true"><span class="nav_cta_label"></span><span class="nav_cta_icon"><span class="nav_cta_arrows"><svg viewBox="0 0 24 24"><use href="#jg-arrow"/></svg><svg viewBox="0 0 24 24"><use href="#jg-arrow"/></svg></span></span></span>`;
+    const img = b.querySelector('img');
+    img.alt = li.dataset.alt || '';
+    img.style.setProperty('--cfh-pos', li.dataset.pos || '50% 50%');
+    img.addEventListener('load', () => img.classList.add('is-loaded'), { once: true });
+    img.src = li.dataset.img;
+    b.querySelector('.cfh_card_name').textContent = name;
+    b.querySelector('.cfh_card_type').textContent = li.dataset.type;
+    b.querySelector('.cfh_card_line').textContent = li.dataset.line;
+    const READ = { 'Blog': 'Read the blog', 'Video': 'Watch the video', 'Case Study': 'Read the case study', 'White Paper': 'Read the white paper' };
+    b.querySelector('.cfh_card_read .nav_cta_label').textContent = READ[li.dataset.type] || 'Read more';
+    b.dataset.read = READ[li.dataset.type] || 'Read more';
+    file.appendChild(b);
+    return {
+      el: b,
+      y: 0,            // current lift (px, local)
+      open: 0,         // current open amount 0..1
+      rate: CONFIG.speed * (0.72 + Math.random() * 0.56), // each card on its own clock
+    };
+  });
+
+  /* ---------------- layout ---------------- */
+  let W, H, cw, ch, step, ox, oy, rises = [], persp, margin;
+  const DEG = Math.PI / 180;
+
+  function measure() {
+    const r = wrap.getBoundingClientRect();
+    W = r.width; H = r.height;
+    const mobile = W < 768;
+    cw = mobile ? Math.max(W * 0.56, 190) : Math.min(W * 0.26875, H * 0.43); // capped by height so the file never climbs into the headline
+    ch = cw * 1.5788;
+    step = (mobile ? cw * 0.27 : W * 0.04428) * (24 / Math.max(N, 2)) ** 0.25; // spacing per axis
+    ox = (mobile ? W * 0.5 : W * 0.41) - cw / 2;      // card centre x
+    oy = (mobile ? H * 0.8 : H) - ch / 2;                                  // card top-left y, so its centre sits on the bottom edge
+    persp = W * 14;
+    margin = Math.max(W * 0.028, 20);
+    stage.style.setProperty('--persp', persp + 'px');
+    cards.forEach(c => c.el.style.setProperty('--cw', cw + 'px'));
+
+    // How far an opened card rises: until the cards in front only cover its foot,
+    // and always a page margin short of the top.
+    rises = cards.map((_, i) => {
+      const toMargin = (topOf(i, 0) - margin) / Math.cos(CONFIG.tilt * DEG);
+      return Math.max(0, Math.min(ch * 0.905, toMargin));
+    });
+  }
+
+  function transformFor(i, y) {
+    const d = (i - (N - 1) / 2) * step + pan;
+    return `translate3d(${ox}px, ${oy}px, 0px) rotateX(${CONFIG.tilt}deg) ` +
+           `translate3d(${d}px, 0px, ${d}px) rotateY(${CONFIG.angle}deg) translate3d(0px, ${-y}px, 0px)`;
+  }
+
+  // screen-space top of a card (highest projected corner) for a given lift
+  function topOf(i, y) {
+    const m = new DOMMatrix(transformFor(i, y));
+    let min = Infinity;
+    for (const [x, yy] of [[-cw / 2, -ch / 2], [cw / 2, -ch / 2]]) {
+      // transform-origin is the card centre
+      const p = m.transformPoint(new DOMPoint(x, yy, 0));
+      const py = p.y + ch / 2, pz = p.z;
+      const k = persp / (persp - pz);
+      const sy = H / 2 + (py - H / 2) * k;
+      min = Math.min(min, sy);
+    }
+    return min;
+  }
+
+  // the card whose visible strip is under screen-x (fractional index)
+  function indexAt(x) {
+    const half = cw / 2 * Math.cos(CONFIG.angle * DEG);
+    const left0 = ox + cw / 2 + (0 - (N - 1) / 2) * step + pan - half;
+    return (x - left0) / step - 0.5;
+  }
+
+  /* ---------------- state ---------------- */
+  let pointer = null;       // fractional card index under the pointer, or null
+  let active = -1;          // opened card
+  let pan = 0, panTarget = 0;
+  let intro = reduced ? null : { t: 0 };
+
+  const BLOG_URL = 'blog.html';
+  function setActive(i) {
+    if (active === i) i = -1;
+    if (active > -1) {
+      const el = cards[active].el;
+      el.setAttribute('aria-expanded', 'false');
+      el.setAttribute('aria-label', el.dataset.label);
+    }
+    active = i;
+    if (active > -1) {
+      const el = cards[active].el;
+      el.setAttribute('aria-expanded', 'true');
+      el.setAttribute('aria-label', `${el.dataset.label}. ${el.dataset.read}`); // the next press opens the article
+    }
+  }
+
+  cards.forEach((c, i) => {
+    c.el.addEventListener('click', e => {
+      if (dragMoved) return;
+      e.stopPropagation();
+      if (active === i) { location.href = BLOG_URL; return; }   // open card -> blog page
+      setActive(i);
+    });
+  });
+  wrap.addEventListener('click', e => {
+    if (!e.target.closest('.cfh_card, a') && active > -1) setActive(-1);
+  });
+  addEventListener('keydown', e => {
+    if (e.key === 'Escape' && active > -1) {
+      const el = cards[active].el;
+      setActive(-1);
+      el.focus();
+    }
+  });
+  cards.forEach((c, i) => c.el.addEventListener('focus', () => {
+    if (coarse || W < 768) panTo(i);
+  }));
+
+  /* pointer: hover wave on desktop, drag-to-slide on touch */
+  let dragging = false, dragMoved = false, dragX = 0, panStart = 0;
+  wrap.addEventListener('pointermove', e => {
+    const r = wrap.getBoundingClientRect();
+    if (e.pointerType === 'mouse') {
+      const x = e.clientX - r.left, y = e.clientY - r.top;
+      pointer = y > H * 0.18 ? indexAt(x) : null;
+    }
+    if (dragging) {
+      const dx = e.clientX - dragX;
+      if (Math.abs(dx) > 6) dragMoved = true;
+      panTarget = clampPan(panStart + dx * 0.75);
+      pan = panTarget;
+    }
+  });
+  wrap.addEventListener('pointerleave', () => { pointer = null; });
+  wrap.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'mouse') return;
+    dragging = true; dragMoved = false; dragX = e.clientX; panStart = panTarget;
+  });
+  addEventListener('pointerup', () => { dragging = false; setTimeout(() => { dragMoved = false; }, 0); });
+  addEventListener('pointercancel', () => { dragging = false; dragMoved = false; });
+
+  function clampPan(p) {
+    if (W >= 768) return 0;
+    const lim = (N - 1) / 2 * step;
+    return Math.max(-lim, Math.min(lim, p));
+  }
+  function panTo(i) { panTarget = clampPan(-(i - (N - 1) / 2) * step); }
+
+  /* ---------------- frame loop ---------------- */
+  let last = performance.now();
+  function frame(now) {
+    const dt = Math.min((now - last) / 1000, 1 / 20);
+    last = now;
+    if (!dragging) pan += (panTarget - pan) * (1 - Math.exp(-dt * 6));
+
+    // intro: a wave runs along the file, from the back card to the front one
+    let wave = null;
+    if (intro) {
+      intro.t += dt;
+      const dur = 2.1;
+      const p = Math.min(intro.t / dur, 1);
+      const eased = 1 - Math.pow(1 - p, 2.2);
+      wave = -2 + eased * (N + 3);
+      if (p >= 1) intro = null;
+    }
+
+    const L = CONFIG.lift * cw;
+    const k = 1 / (2 * CONFIG.falloff * CONFIG.falloff);
+
+    for (let i = 0; i < N; i++) {
+      const c = cards[i];
+      let target = 0;
+      let openT = 0;
+
+      if (active > -1) {
+        const rise = rises[active];
+        if (i === active) { target = rise; openT = 1; }
+        else {
+          const d = i - active;
+          target = rise * CONFIG.openNeighbours * Math.exp(-k * d * d);
+        }
+      } else if (pointer !== null) {
+        const d = i - pointer;
+        target = L * Math.exp(-k * d * d);
+      }
+      if (wave !== null) {
+        const d = i - wave;
+        target = Math.max(target, L * 1.25 * Math.exp(-k * 0.55 * d * d));
+      }
+
+      const rate = active > -1 && (i === active || c.y > target) ? c.rate * 0.62 : c.rate;
+      const a = reduced ? 1 : 1 - Math.exp(-dt * rate);
+      c.y += (target - c.y) * a;
+      c.open += (openT - c.open) * (reduced ? 1 : 1 - Math.exp(-dt * (openT ? 2.6 : 7)));
+      if (Math.abs(c.y - target) < 0.01) c.y = target;
+      if (Math.abs(c.open - openT) < 0.001) c.open = openT;
+
+      c.el.style.transform = transformFor(i, c.y);
+      c.el.style.setProperty('--cfh-open', c.open.toFixed(4));
+    }
+    requestAnimationFrame(frame);
+  }
+
+  /* headline entrance */
+  function enterText() {
+    if (reduced) return;
+    const els = [wrap.querySelector('.cfh_title'), wrap.querySelector('.cfh_note')];
+    els.forEach((el, i) => {
+      el.animate(
+        [{ opacity: 0, transform: 'translate3d(0, 24px, 0)' }, { opacity: 1, transform: 'translate3d(0, 0, 0)' }],
+        { duration: 1100, delay: 80 + i * 140, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' }
+      );
+    });
+  }
+
+  measure();
+  addEventListener('resize', () => { measure(); panTarget = clampPan(panTarget); pan = panTarget; });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+  enterText();
+  requestAnimationFrame(t => { last = t; requestAnimationFrame(frame); });
+})();
+</script>
+</body>
+</html>
