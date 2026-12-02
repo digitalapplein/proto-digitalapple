@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NIS2 surveys prototype | Vodafone Business</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2216%22 fill=%22%23E60000%22/%3E%3C/svg%3E">
+<link rel="preload" href="assets/Vodafone_Rg_W.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/Vodafone_Bd_W.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Vodafone";src:url(assets/Vodafone_Lt_W.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:"Vodafone";src:url(assets/Vodafone_Rg_W.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Vodafone";src:url(assets/Vodafone_Bd_W.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Vodafone";src:url(assets/Vodafone_XBd_W.woff2) format("woff2");font-weight:800;font-display:swap}
+:root{--red:#E60000;--red-press:#CC0000;--slate:#25282B;--grey:#4A4D4E;--grey-60:#6E7072;--page:#F4F4F4;--line:#E6E6E6;--focus:#0096AD;--ease:cubic-bezier(.23,1,.32,1);--shadow:0 2px 8px rgba(0,0,0,.16);--lv-ex:#BD0000;--lv-de:#9A5B00;--lv-gu:#007A00}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
+body{margin:0;background:var(--page);color:var(--slate);font-family:"Vodafone",Arial,sans-serif;font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:48px}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.site-head{background:#fff;border-bottom:1px solid var(--line)}
+.site-head .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.site-head img{height:40px;width:auto;aspect-ratio:1029.72/359.696;color:var(--slate)}
+.market{font-size:16px;color:var(--grey)}
+.hero{background:linear-gradient(to right top,#820000,#E60000);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:48px;align-items:center;padding-top:64px;padding-bottom:64px}
+.hero h1{font-weight:800;font-size:clamp(34px,4.6vw,56px);line-height:1.08;margin:0 0 20px;letter-spacing:-.01em}
+.hero p{margin:0;font-size:clamp(18px,1.6vw,22px);line-height:1.45;max-width:34em;font-weight:300}
+.hero-art{display:flex;justify-content:center}
+.hero-art img{width:100%;max-width:420px;aspect-ratio:4/3;object-fit:cover;border-radius:6px;box-shadow:0 18px 40px -14px rgba(0,0,0,.5)}
+.pill{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.5);color:#fff;font-size:15px;font-weight:700;padding:4px 14px;border-radius:24px;margin-bottom:20px}
+main .wrap{padding-top:40px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;align-items:start}
+.card{background:#fff;border-radius:6px;box-shadow:var(--shadow);overflow:hidden}
+.card-top{padding:32px 32px 24px;border-top:6px solid var(--red)}
+.card h2{font-weight:800;font-size:28px;line-height:1.15;margin:0 0 8px}
+.card .meta{margin:0 0 20px;color:var(--grey);font-size:17px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:10px 28px;border-radius:4px;border:1px solid var(--red);background:var(--red);color:#fff;font-weight:700;font-size:18px;text-decoration:none;box-shadow:0 2px 6px rgba(0,0,0,.16);transition:transform .16s var(--ease),background .16s}
+.btn:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.btn:hover{background:var(--red-press);border-color:var(--red-press)}}
+.jump{border-top:1px solid var(--line);padding:8px 32px 28px}
+.jump h3{font-size:16px;font-weight:700;margin:22px 0 10px;color:var(--grey)}
+.row{display:grid;grid-template-columns:104px minmax(0,1fr);gap:8px 16px;align-items:center;padding:6px 0}
+.row>span{font-size:16px;color:var(--slate);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 12px;border:1px solid #C7C7C7;border-radius:24px;background:#fff;font-size:16px;text-decoration:none;color:var(--slate);transition:border-color .16s,background .16s,transform .16s var(--ease)}
+.chip:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.chip:hover{border-color:var(--red);background:#FFF5F5}}
+.chip i{width:9px;height:9px;border-radius:50%;flex:none}
+.d-ex{background:var(--lv-ex)}.d-de{background:#EB9700}.d-gu{background:#008A00}
+.notes{margin-top:28px;background:#fff;border-radius:6px;box-shadow:var(--shadow);padding:28px 32px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.notes h2{font-size:18px;font-weight:700;margin:0 0 6px}
+.notes p{margin:0;font-size:16px;color:var(--grey)}
+.notes a{color:var(--red)}
+.foot{margin-top:28px;font-size:15px;color:var(--grey-60);text-align:center}
+.review-tag{position:fixed;left:16px;bottom:10px;margin:0;background:#3a3d40;color:#fff;font-size:12px;padding:6px 12px;border-radius:14px;z-index:5}
+@media (max-width:980px){.hero .wrap{grid-template-columns:1fr;gap:32px;padding-top:44px;padding-bottom:44px}.hero-art{display:none}.cards{grid-template-columns:1fr}.notes{grid-template-columns:1fr;gap:20px}}
+@media (max-width:560px){.wrap{padding:0 20px}.site-head .wrap{height:60px}.site-head img{height:32px}.card-top{padding:26px 20px 20px}.jump{padding:6px 20px 24px}.row{grid-template-columns:1fr;gap:6px;padding:8px 0}.btn{width:100%;justify-content:center}.notes{padding:24px 20px}.review-tag{left:8px;right:8px;text-align:center;border-radius:6px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<!--SYMBOLS-->
+<header class="site-head"><div class="wrap">
+  <img src="assets/vodafone-red.svg" alt="Vodafone Business">
+  <span class="market">Romania</span>
+</div></header>
+
+<section class="hero" aria-labelledby="h-hub"><div class="wrap">
+  <div>
+    <span class="pill">Prototype for review</span>
+    <h1 id="h-hub">NIS2 surveys for Vodafone Business Romania</h1>
+    <p>Two assessments, ready to click through. Start either one from the beginning, or jump straight to any page: landing, questions, results, report, PDF or thank-you.</p>
+  </div>
+  <div class="hero-art" aria-hidden="true"><img src="assets/short-hero.jpg" alt=""></div>
+</div></section>
+
+<main><div class="wrap">
+  <div class="cards">
+
+    <section class="card" aria-labelledby="h-check">
+      <div class="card-top">
+        <h2 id="h-check">NIS2 readiness check</h2>
+        <p class="meta">The short survey. 10 questions, one for each area, and an indicative result.</p>
+        <a class="btn" href="check.html">Start the readiness check</a>
+      </div>
+      <div class="jump">
+        <h3>Jump to a page</h3>
+        <div class="row"><span>Before</span><div class="chips">
+          <a class="chip" href="check.html#landing">Landing page</a>
+          <a class="chip" href="check.html#form">Contact form with sample data</a>
+          <a class="chip" href="check.html#questions">Questions</a>
+        </div></div>
+        <div class="row"><span>Results</span><div class="chips">
+          <a class="chip" href="check.html#results-not"><i class="d-ex"></i>Not ready yet</a>
+          <a class="chip" href="check.html#results-partly"><i class="d-de"></i>Partly ready</a>
+          <a class="chip" href="check.html#results-largely"><i class="d-gu"></i>Largely ready</a>
+        </div></div>
+        <div class="row"><span>PDF report</span><div class="chips">
+          <a class="chip" href="check.html#report-not"><i class="d-ex"></i>Not ready yet</a>
+          <a class="chip" href="check.html#report-partly"><i class="d-de"></i>Partly ready</a>
+          <a class="chip" href="check.html#report-largely"><i class="d-gu"></i>Largely ready</a>
+        </div></div>
+        <div class="row"><span>Pop-ups</span><div class="chips">
+          <a class="chip" href="check.html#answers-partly">Your answers</a>
+          <a class="chip" href="check.html#method-partly">How we score</a>
+          <a class="chip" href="check.html#expert-partly">Talk to an expert</a>
+        </div></div>
+        <div class="row"><span>After</span><div class="chips">
+          <a class="chip" href="check.html#thanks-partly">Thank-you page</a>
+        </div></div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="h-full">
+      <div class="card-top">
+        <h2 id="h-full">Full NIS2 assessment</h2>
+        <p class="meta">The long survey. 42 questions across ten areas, a plan online and a PDF report.</p>
+        <a class="btn" href="full.html">Start the full assessment</a>
+      </div>
+      <div class="jump">
+        <h3>Jump to a page</h3>
+        <div class="row"><span>Before</span><div class="chips">
+          <a class="chip" href="full.html#landing">Landing page</a>
+          <a class="chip" href="full.html#form">Contact form with sample data</a>
+        </div></div>
+        <div class="row"><span>Questions</span><div class="chips">
+          <a class="chip" href="full.html#questions">First section</a>
+          <a class="chip" href="full.html#questions-mid">Part way through</a>
+        </div></div>
+        <div class="row"><span>Results</span><div class="chips">
+          <a class="chip" href="full.html#results-explorer"><i class="d-ex"></i>Explorer 29%</a>
+          <a class="chip" href="full.html#results-defender"><i class="d-de"></i>Defender 62%</a>
+          <a class="chip" href="full.html#results-guardian"><i class="d-gu"></i>Guardian 88%</a>
+        </div></div>
+        <div class="row"><span>Online plan</span><div class="chips">
+          <a class="chip" href="full.html#report-explorer"><i class="d-ex"></i>Explorer</a>
+          <a class="chip" href="full.html#report-defender"><i class="d-de"></i>Defender</a>
+          <a class="chip" href="full.html#report-guardian"><i class="d-gu"></i>Guardian</a>
+        </div></div>
+        <div class="row"><span>PDF report</span><div class="chips">
+          <a class="chip" href="full.html#pdf-explorer"><i class="d-ex"></i>Explorer</a>
+          <a class="chip" href="full.html#pdf-defender"><i class="d-de"></i>Defender</a>
+          <a class="chip" href="full.html#pdf-guardian"><i class="d-gu"></i>Guardian</a>
+        </div></div>
+        <div class="row"><span>Pop-ups</span><div class="chips">
+          <a class="chip" href="full.html#method-defender">How we score</a>
+          <a class="chip" href="full.html#expert-defender">Talk to an expert</a>
+        </div></div>
+        <div class="row"><span>After</span><div class="chips">
+          <a class="chip" href="full.html#thanks-defender">Thank-you page</a>
+          <a class="chip" href="full.html#email-defender">Plan email preview</a>
+        </div></div>
+      </div>
+    </section>
+
+  </div>
+
+  <section class="notes" aria-label="Notes for reviewers">
+    <div><h2>Sample answers</h2><p>The jump links load made-up company answers so you can see each result. Your own answers aren’t needed.</p></div>
+    <div><h2>From check to full</h2><p>The readiness check ends with a link to the full assessment. It carries the contact details across. <a href="check.html#results-partly">See it from the check result</a>.</p></div>
+    <div><h2>Please note</h2><p>Results are indicative readiness, not legal advice. Which solutions are available in Romania is for Vodafone to confirm.</p></div>
+  </section>
+  <p class="foot"><a href="check.html?review=1">Readiness check reviewer controls</a> · <a href="full.html?review=1">Full assessment reviewer controls</a></p>
+</div></main>
+<p class="review-tag">Prototype for review. Not a live Vodafone page.</p>
+</body>
+</html>

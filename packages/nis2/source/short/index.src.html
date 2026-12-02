@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NIS2 readiness assessment | Vodafone Business</title>
+<meta name="description" content="Find out whether NIS2 applies to your business and how your cyber security measures up.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2216%22 fill=%22%23E60000%22/%3E%3C/svg%3E">
+<link rel="preload" href="assets/Vodafone_Rg_W.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/Vodafone_Bd_W.woff2" as="font" type="font/woff2" crossorigin>
+<style>/*STYLES*/</style>
+</head>
+<body>
+<!--SYMBOLS-->
+
+<!-- ============ 1. Landing ============ -->
+<main id="v-landing" class="view is-active" aria-labelledby="h-landing">
+  <header class="site-head"><div class="wrap">
+    <span class="logo-slot"><img src="assets/vodafone-red.svg" alt="Vodafone Business"></span>
+  </div></header>
+  <section class="hero" id="hero">
+    <div class="hero-copy">
+      <h1 id="h-landing">NIS2 is here.<br>Is your business ready?</h1>
+      <p>Find out whether NIS2 applies to your business and how your cyber security measures up to what it asks for. You’ll see where the gaps are and get clear steps to close them.</p>
+      <div class="hero-cta">
+        <button class="btn btn--white" data-go="form">Check your readiness<img class="arrow" src="assets/arrow-circle-red.svg" alt=""></button>
+        <span class="hero-meta">5 minutes · Your personalised report</span>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="hero-photo"><img src="assets/short-hero.jpg" alt="" fetchpriority="high"></div>
+      <div class="badge-nis2"><span class="badge-roundel"><img src="assets/eu-badge.svg" alt=""><b>EU</b></span><div><b>NIS2 Directive</b><span>(EU) 2022/2555</span></div></div>
+      <div class="ready-card">
+        <h2>Your NIS2 readiness</h2>
+        <p class="rc-stage">Partly ready</p>
+        <div class="rc-row"><span><i class="adot adot-gov"></i>Governance and risk</span><div class="rc-track"><div class="rc-fill fill-gov" style="--v:.86"></div></div></div>
+        <div class="rc-row"><span><i class="adot adot-prot"></i>Protection</span><div class="rc-track"><div class="rc-fill fill-prot" style="--v:.62"></div></div></div>
+        <div class="rc-row"><span><i class="adot adot-resp"></i>Response and recovery</span><div class="rc-track"><div class="rc-fill fill-resp" style="--v:.34"></div></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ 2. Form + scope ============ -->
+<main id="v-form" class="view" aria-labelledby="h-form">
+  <header class="site-head"><div class="wrap">
+    <span class="logo-slot"><img src="assets/vodafone-red.svg" alt="Vodafone Business"></span>
+    <span class="market">Romania</span>
+  </div></header>
+  <div class="split">
+    <div class="split-visual" aria-hidden="true"><img src="assets/form-speechmark.jpg" alt=""></div>
+    <form class="form-pane" id="lead-form" novalidate>
+      <h1 id="h-form">Get your personalised NIS2<br>readiness report.</h1>
+      <p class="sub">Start with a few details about you and your business.</p>
+      <fieldset class="fgroup">
+        <legend>About you</legend>
+        <div class="fgrid">
+          <div class="field"><label for="f-first">First name</label><input id="f-first" name="firstName" autocomplete="given-name" required><span class="err" aria-live="polite"></span></div>
+          <div class="field"><label for="f-last">Last name</label><input id="f-last" name="lastName" autocomplete="family-name" required><span class="err" aria-live="polite"></span></div>
+          <div class="field"><label for="f-email">Work email</label><input id="f-email" name="emailAddress" type="email" autocomplete="email" required><span class="err" aria-live="polite"></span></div>
+          <div class="field"><label for="f-phone">Contact number</label><div class="phone"><input aria-label="Country code" value="+40" name="phoneCode" inputmode="tel"><input id="f-phone" name="phone" type="tel" autocomplete="tel-national" inputmode="tel" required></div><span class="err" aria-live="polite"></span></div>
+          <div class="field"><label for="f-job">Job function</label><select id="f-job" name="jobFunction" required><option value="">Select</option><option>Owner or managing director</option><option>IT or security</option><option>Operations</option><option>Finance</option><option>Procurement</option><option>Other</option></select><span class="err" aria-live="polite"></span></div>
+          <div class="field"><label for="f-cust">Are you an existing Vodafone customer?</label><select id="f-cust" name="existingCustomer" required><option value="">Select</option><option>Yes</option><option>No</option></select><span class="err" aria-live="polite"></span></div>
+        </div>
+      </fieldset>
+      <fieldset class="fgroup">
+        <legend>Your business</legend>
+        <p class="hint">These tell us whether NIS2 applies to you. They don’t affect your readiness score.</p>
+        <div class="fgrid">
+          <div class="field"><label for="f-company">Company name</label><input id="f-company" name="company" autocomplete="organization" required><span class="err" aria-live="polite"></span></div>
+          <div class="field"><label for="f-post">Postcode</label><input id="f-post" name="postcode" autocomplete="postal-code" required><span class="err" aria-live="polite"></span></div>
+          <div class="field"><label for="f-emp">Number of employees</label><select id="f-emp" name="employees" required></select><span class="err" aria-live="polite"></span></div>
+          <div class="field"><label for="f-turn">Annual turnover</label><select id="f-turn" name="turnover" required></select><span class="err" aria-live="polite"></span></div>
+          <div class="field"><label for="f-sector">Sector</label><select id="f-sector" name="sector" required></select><span class="err" aria-live="polite"></span></div>
+          <div class="field"><label for="f-sup">Do you supply organisations that NIS2 applies to?</label><select id="f-sup" name="supplier" aria-describedby="sup-tip" required></select><span class="tip" id="sup-tip">Even if NIS2 doesn’t apply to you directly, customers it does apply to may ask you to meet it.</span><span class="err" aria-live="polite"></span></div>
+        </div>
+      </fieldset>
+      <label class="optin"><input type="checkbox" name="optIn"> Yes, I wish to receive marketing from Vodafone relating to products and latest offers.</label>
+      <div class="form-foot"><button class="btn" type="submit">Continue<img class="arrow" src="assets/arrow-circle-white.svg" alt=""></button>
+      <p class="legal">Your personal data will be processed in accordance with Vodafone’s privacy policy. By continuing, you confirm that you have read and understood the privacy policy.</p></div>
+    </form>
+  </div>
+</main>
+
+<!-- ============ 3. Questions ============ -->
+<main id="v-quiz" class="view" aria-labelledby="h-quiz">
+  <div class="q-head"><div class="wrap">
+    <div>
+      <span class="logo-slot"><img src="assets/vodafone-white.svg" alt="Vodafone Business"></span>
+      <h1 id="h-quiz">THE NIS2 READINESS<br>ASSESSMENT</h1>
+    </div>
+    <div class="orbit" id="orbit" aria-hidden="true">
+      <img class="orbit-outer" src="assets/orbit-outer.svg" alt="">
+      <img class="orbit-middle" src="assets/orbit-middle.svg" alt="">
+      <img class="orbit-center" src="assets/orbit-center.svg" alt="">
+      <span class="orbit-name">NIS2</span>
+      <span class="orbit-item"><img src="assets/orbit-governance.svg" alt=""></span>
+      <span class="orbit-item"><img src="assets/orbit-protection.svg" alt=""></span>
+      <span class="orbit-item"><img src="assets/orbit-response.svg" alt=""></span>
+    </div>
+  </div></div>
+  <nav class="stepper" aria-label="Assessment progress"><ol id="stepper"></ol></nav>
+  <div class="wrap q-body">
+    <div class="q-card" id="q-card" aria-live="polite">
+      <div class="q-title"><span class="q-num" id="q-num" aria-hidden="true"></span><h2 class="q-text" id="q-text"></h2></div>
+      <div class="answers" id="answers" role="radiogroup" aria-labelledby="q-text"></div>
+      <aside class="why" id="why" aria-label="Why this matters">
+        <h2>Why this matters</h2>
+        <p id="why-text"></p>
+        <p class="src" id="why-src"></p>
+      </aside>
+      <button class="link-btn q-prev" id="q-prev" type="button"><svg class="icon" style="width:16px;height:16px"><use href="#i-back"/></svg>Previous</button>
+    </div>
+  </div>
+</main>
+
+<!-- ============ 4. Results ============ -->
+<main id="v-results" class="view" aria-labelledby="h-results">
+  <div class="r-bar"><div class="wrap">
+    <span class="logo-slot"><img src="assets/vodafone-red.svg" alt="Vodafone Business"></span>
+    <div class="r-actions">
+      <button class="link-btn" data-open="dlg-answers">Your answers</button>
+      <button class="link-btn" data-open="dlg-method">How we score</button>
+      <button class="go-link" data-action="pdf">Download report<img class="arrow" src="assets/arrow-circle-red.svg" alt=""></button>
+    </div>
+  </div></div>
+  <section class="r-hero"><div class="wrap">
+    <div>
+      <h1 id="h-results"></h1>
+      <p class="r-scope" id="r-scope"></p>
+      <p class="r-one" id="r-one"></p>
+      <p class="r-para" id="r-para"></p>
+    </div>
+    <div class="panel" id="panel"></div>
+  </div></section>
+  <section class="sol" aria-labelledby="h-sol"><div class="wrap">
+    <h2 id="h-sol">How Vodafone Business can help</h2>
+    <h3 class="sol-h"><span class="n">1</span>Recommended solution</h3>
+    <article class="rec" id="sol-lead"></article>
+    <h3 class="sol-h" style="margin-top:56px"><span class="n">2</span>More solutions for you</h3>
+    <div class="more" id="sol-more"></div>
+  </div></section>
+  <section class="deeper" id="deeper" aria-labelledby="h-deeper"><div class="wrap">
+    <div>
+      <h2 id="h-deeper">Turn this result into a clear NIS2 plan</h2>
+      <p class="body">The full NIS2 assessment looks closer at every area and shows you what to fix first, why it matters under NIS2, and what it’ll take. You get a detailed report to share with your board. Do it yourself, or with one of our security experts.</p>
+      <ul>
+        <li>See exactly where your gaps are, question by question</li>
+        <li>Fix what matters most first, with clear priorities</li>
+        <li>Show your board and your customers you’re on top of NIS2</li>
+      </ul>
+      <div class="ctas">
+        <button class="btn" data-action="full">Start full assessment</button>
+        <button class="btn btn--outline-light" data-open="dlg-expert">Talk to a security expert</button>
+      </div>
+    </div>
+    <img class="deeper-photo" src="assets/server-tablet.jpg" alt="" loading="lazy">
+  </div></section>
+  <p class="r-note">This is an indicative readiness check, based only on your answers. It isn’t legal advice, an audit or a certification of NIS2 compliance.</p>
+  <footer class="site-foot"><div class="wrap"><span class="logo-slot"><img src="assets/vodafone-white.svg" alt="Vodafone Business"></span><span class="tag">Together we can</span></div></footer>
+</main>
+
+<!-- ============ 5. Thank you ============ -->
+<main id="v-thanks" class="view" aria-labelledby="h-thanks">
+  <header class="site-head"><div class="wrap">
+    <span class="logo-slot"><img src="assets/vodafone-red.svg" alt="Vodafone Business"></span>
+  </div></header>
+  <div class="ty">
+    <div class="ty-copy">
+      <h1 id="h-thanks"></h1>
+      <p id="ty-text"></p>
+      <div class="next">
+        <h2>What happens next</h2>
+        <ol><li>We review your answers before we call</li><li>We talk through your gaps and what to do first</li><li>You get clear next steps, with no obligation</li></ol>
+      </div>
+      <div class="ty-ctas"><button class="btn" data-action="full">Start full assessment</button><button class="go-link" data-action="pdf">Download report<img class="arrow" src="assets/arrow-circle-red.svg" alt=""></button></div>
+    </div>
+    <div class="ty-visual" aria-hidden="true"><img src="assets/short-thanks.jpg" alt="" loading="lazy"></div>
+  </div>
+</main>
+
+<!-- ============ Dialogs ============ -->
+<dialog id="dlg-answers" aria-labelledby="dlg-answers-h">
+  <div class="dlg-head"><div><h2 id="dlg-answers-h">Your answers</h2><p>Every answer you gave, and how it counts.</p></div><button class="x" data-close aria-label="Close"><img src="assets/close-icon.svg" alt=""></button></div>
+  <div class="dlg-body" id="answers-body"></div>
+</dialog>
+
+<dialog id="dlg-method" aria-labelledby="dlg-method-h">
+  <div class="dlg-head"><div><h2 id="dlg-method-h">How we score</h2><p>How your answers become your result.</p></div><button class="x" data-close aria-label="Close"><img src="assets/close-icon.svg" alt=""></button></div>
+  <div class="dlg-body" id="method-body"></div>
+</dialog>
+
+<dialog id="dlg-solution" aria-labelledby="sd-name">
+  <div id="sd-content"></div>
+</dialog>
+
+<dialog id="dlg-expert" aria-labelledby="dlg-expert-h">
+  <form id="expert-form" novalidate>
+    <div class="dlg-head"><div><h2 id="dlg-expert-h">Talk to a security expert</h2><p>We’ll go through your results with you and answer your NIS2 questions. Just tell us how to reach you.</p></div><button class="x" type="button" data-close aria-label="Close"><img src="assets/close-icon.svg" alt=""></button></div>
+    <div class="dlg-body">
+      <div class="field" style="margin-bottom:18px"><span style="font-size:14px;font-weight:700;color:var(--slate)" id="how-l">How should we contact you?</span>
+        <div class="chips" role="radiogroup" aria-labelledby="how-l" id="how-chips">
+          <button type="button" class="chip" role="radio" aria-checked="true" data-v="Phone">Phone</button>
+          <button type="button" class="chip" role="radio" aria-checked="false" data-v="Email">Email</button>
+          <button type="button" class="chip" role="radio" aria-checked="false" data-v="Video call">Video call</button>
+        </div>
+      </div>
+      <div class="field" style="margin-bottom:18px">
+        <span id="time-l">Best time to reach you</span>
+        <div class="chips" role="radiogroup" aria-labelledby="time-l">
+          <label class="chip time-choice"><input type="radio" name="contact-time" value="Any time" checked>Any time</label>
+          <label class="chip time-choice"><input type="radio" name="contact-time" value="Morning">Morning</label>
+          <label class="chip time-choice"><input type="radio" name="contact-time" value="Afternoon">Afternoon</label>
+        </div>
+      </div>
+      <div class="field"><label for="e-note">Anything you’d like us to focus on? <span style="font-weight:400;color:var(--grey)">(optional)</span></label><textarea id="e-note" maxlength="500"></textarea></div>
+    </div>
+    <div class="dlg-foot"><button class="btn" type="submit">Request a call back</button></div>
+  </form>
+</dialog>
+
+<p class="review-tag">Prototype for review. Not a live Vodafone page.</p>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="proto" id="proto">
+  <div class="proto-menu" id="proto-menu">
+    <p>Prototype controls (not part of the design)</p>
+    <button data-sample="not">Sample result: Not ready yet</button>
+    <button data-sample="partly">Sample result: Partly ready</button>
+    <button data-sample="largely">Sample result: Largely ready</button>
+    <button data-fill>Fill the form with sample details</button>
+    <button data-restart>Start again</button>
+    <a href="full.html">Open the full NIS2 assessment</a>
+    <a href="index.html">Back to the prototype cover</a>
+  </div>
+  <button type="button" id="proto-btn" aria-expanded="false" aria-controls="proto-menu">Prototype</button>
+</div>
+
+<div id="report-bar" role="region" aria-label="Report preview"><b>Your NIS2 readiness report</b><span>Use Save as PDF in the print dialog.</span><button class="btn" type="button" data-action="pdf">Save PDF</button><button class="btn btn--outline-light" type="button" data-action="close-report">Close</button></div>
+<div id="print-report"></div>
+
+<script>/*LOGIC*/</script>
+<script>/*DROPDOWNS*/</script>
+<script>/*APP*/</script>
+</body>
+</html>
